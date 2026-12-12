@@ -61,6 +61,8 @@
   figure{position:relative;margin:0 calc(var(--pad) * -1);aspect-ratio:4/5;overflow:hidden;background:#E3E0D8;cursor:zoom-in}
   figure img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s steps(4)}
   figure img.ok{opacity:1}
+  figure video{width:100%;height:100%;object-fit:cover;display:block;background:#E3E0D8}
+  figure.vid{cursor:pointer}
   /* ファインダーの四隅 */
   figure::before,figure::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(255,255,255,.85);pointer-events:none}
   figure::before{top:12px;left:12px;border-right:0;border-bottom:0}
@@ -209,7 +211,11 @@
       const prevP = no > 1 ? posts[no - 2] : null;
       const pt = prevP ? parts(new Date(prevP.time)) : null;
       const newDay = pt && (pt.day !== t.day || pt.month !== t.month);
-      const fig = p.photo ? `
+      const fig = p.video ? `
+        <figure class="vid" style="aspect-ratio:${esc(p.ratio || '16/9')}">
+          <video src="${esc(p.video)}"${p.photo ? ` poster="${esc(p.photo)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>
+          <span class="frame-no"><small>No.</small>${pad(no, 2)}</span>
+        </figure>` : p.photo ? `
         <figure data-src="${esc(p.photo)}">
           <img src="${esc(p.photo)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''} alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')">
           ${p.place ? `<span class="place">${esc(p.place)}</span>` : ''}
@@ -228,7 +234,7 @@
         </div>` : '';
       return `<article class="post" style="animation-delay:${Math.min(i, 5) * 80}ms">
         <div class="head">
-          ${p.photo ? '' : `<span class="no">No.${pad(no, 2)}</span>`}
+          ${(p.photo || p.video) ? '' : `<span class="no">No.${pad(no, 2)}</span>`}
           <span class="clock">${newDay ? `<span class="dt">${t.month}.${t.day}</span> ` : ''}${t.hour}:${t.minute}</span>
           <span class="ago" data-t="${d.getTime()}">${agoHtml(d)}</span>
         </div>
@@ -261,6 +267,7 @@
   $('tl').addEventListener('click', e => {
     const f = e.target.closest('figure');
     if (!f) return;
+    if (f.classList.contains('vid')) { const v = f.querySelector('video'); if (v.paused) v.play(); else v.pause(); return; }
     $('lb').querySelector('img').src = f.dataset.src;
     $('lb').classList.add('open');
   });

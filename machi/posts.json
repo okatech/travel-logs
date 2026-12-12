@@ -63,6 +63,13 @@
       "photo": "photos/20261212-1726.jpg",
       "text": "機材は 737-800 。いざ、高知龍馬空港へ。",
       "textEn": "Aircraft: a 737-800. Off to Kochi Ryoma Airport."
+    },
+    {
+      "time": "2026-12-12T18:30:00+09:00",
+      "photo": "photos/20261212-1830.jpg",
+      "pos": "50% 30%",
+      "text": "勢いだけで、到着。ホテルとか探そう。",
+      "textEn": "Arrived on pure momentum. Time to find a hotel."
     }
   ],
   "next": {

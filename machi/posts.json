@@ -175,8 +175,8 @@
       "time": "2026-12-13T07:45:00+09:00",
       "photo": "photos/20261213-0745.webp",
       "pos": "50% 60%",
-      "text": "朝日に照らされる土佐湾",
-      "textEn": "Tosa Bay, lit by the morning sun."
+      "text": "朝日に照らされる土佐湾がきれい。",
+      "textEn": "Tosa Bay lit by the morning sun. Beautiful."
     },
     {
       "time": "2026-12-13T08:00:00+09:00",
@@ -190,6 +190,13 @@
       "photo": "photos/20261213-0830.webp",
       "text": "この怪しげな神社に到着",
       "textEn": "Arrived at this rather mysterious-looking shrine."
+    },
+    {
+      "time": "2026-12-13T08:37:00+09:00",
+      "photo": "photos/20261213-0837.webp",
+      "pos": "50% 50%",
+      "text": "桂浜に到着しました。",
+      "textEn": "Arrived at Katsurahama."
     }
   ],
   "next": {

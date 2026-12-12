@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F1EB">
+<meta name="robots" content="noindex, nofollow">
+<title>AIを閉じよ、町へ出よう。</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5.3.2/index.css">
+<style>
+  :root{
+    --bg:#F3F1EB;      /* オフホワイト */
+    --ink:#1F1E1B;     /* 文字 */
+    --mute:#8E8A81;    /* 補足 */
+    --rule:#D6D2C7;    /* 罫線 */
+    --stamp:#FF7B1C;   /* フィルムカメラの日付焼き込みのオレンジ */
+    --rec:#E0442B;     /* REC */
+    --pad:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"DotGothic16",ui-monospace,"Hiragino Kaku Gothic ProN",monospace;
+    font-size:13px;line-height:1.8;letter-spacing:.05em;
+    -webkit-text-stroke:.35px currentColor;   /* ドット文字を少し太く */
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 var(--pad)}
+  .en{color:var(--mute);letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+
+  /* ── 上のバー（カメラの液晶表示風） ── */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--bg);
+       padding:calc(10px + env(safe-area-inset-top)) 0 9px;border-bottom:1px dashed var(--rule);transition:padding .2s steps(3)}
+  .bar-in{max-width:480px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .bar-spacer{height:calc(50px + env(safe-area-inset-top))}
+  .bar.compact{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
+  .bar.compact .bar-en{font-size:9px;line-height:1.25}
+  .bar.compact #now{font-size:11px;line-height:1.25}
+  .bar-en{font-size:10px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;min-width:0}
+  #now{font-variant-numeric:tabular-nums;letter-spacing:.12em}
+
+  /* ── タイトル ── */
+  header{padding:26px 0 14px;border-bottom:1px solid var(--ink)}
+  .kicker{display:flex;gap:10px;margin-bottom:12px}
+  h1{font-weight:400;font-size:30px;line-height:1.35;letter-spacing:.06em;-webkit-text-stroke:.9px currentColor}
+  h1 span{display:block}
+  .sub{display:block;margin-top:10px;font-size:11px}
+  .tools{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
+  .sort{background:none;border:0;font-family:inherit;font-size:10px;color:var(--mute);letter-spacing:.14em;cursor:pointer;padding:4px 0;-webkit-text-stroke:inherit}
+
+  /* ── 投稿 ── */
+  .post{margin-top:22px;animation:in .5s steps(5) both}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+  .head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .no{color:var(--mute);letter-spacing:.14em;font-size:10px}
+  .clock{font-size:15px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .ago{margin-left:auto}
+
+  /* 写真：スマホの横幅いっぱい・4:5にトリミング */
+  figure{position:relative;margin:0 calc(var(--pad) * -1);aspect-ratio:4/5;overflow:hidden;background:#E3E0D8;cursor:zoom-in}
+  figure img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s steps(4)}
+  figure img.ok{opacity:1}
+  /* ファインダーの四隅 */
+  figure::before,figure::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(255,255,255,.85);pointer-events:none}
+  figure::before{top:12px;left:12px;border-right:0;border-bottom:0}
+  figure::after{top:12px;right:12px;border-left:0;border-bottom:0}
+  /* 写真の右下：何枚目の投稿か */
+  .frame-no{position:absolute;right:12px;bottom:10px;color:#fff;font-size:22px;line-height:1;letter-spacing:.06em;-webkit-text-stroke:.5px #fff;
+         text-shadow:0 0 8px rgba(0,0,0,.45);font-variant-numeric:tabular-nums;pointer-events:none}
+  .frame-no small{font-size:10px;letter-spacing:.16em;margin-right:4px;-webkit-text-stroke:0}
+  .place{position:absolute;left:14px;bottom:12px;color:#fff;font-size:10px;letter-spacing:.16em;-webkit-text-stroke:0;text-shadow:0 0 6px rgba(0,0,0,.5);pointer-events:none}
+
+  /* 一言メモ：顔アイコンから出る吹き出し */
+  .say{display:flex;align-items:flex-start;gap:12px;margin-top:12px}
+  .ava{flex:none;width:44px;height:44px;image-rendering:pixelated;border:2px solid var(--ink);background:#E7E3D9;object-fit:cover}
+  .say-body{flex:1;min-width:0}
+  .who{display:block;font-size:9px;line-height:1;margin:1px 0 6px 2px}
+  .bubble{position:relative;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 12px 9px}
+  .bubble::before{content:"";position:absolute;left:-10px;top:8px;width:10px;height:10px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h5v5h-1v-1h-1v-1h-1v-1h-1v-1h-1z' fill='%231F1E1B'/%3E%3Cpath d='M2 1h3v3h-1v-1h-1v-1h-1z' fill='%23fff'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;image-rendering:pixelated}
+  .memo{font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+  .memo-en{white-space:pre-wrap;margin-top:2px}
+
+  /* 次の投稿の予告（現像中のフレーム） */
+  .next{margin:26px calc(var(--pad) * -1) 0;border-top:1px dashed var(--mute);border-bottom:1px dashed var(--mute);padding:14px var(--pad);display:flex;align-items:center;gap:12px}
+  .next .frame{flex:none;width:44px;height:55px;border:1px dashed var(--mute);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mute)}
+  .next .t{font-size:13px}
+  .next .dots::after{content:"";animation:dots 1.6s steps(4) infinite}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+  .next .teaser{margin-top:2px;font-size:13px}
+
+  .empty,.end{text-align:center;padding:40px 0 20px}
+  .end b{display:block;font-weight:400;letter-spacing:.3em;font-size:14px}
+
+  footer{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding:10px 0 calc(28px + env(safe-area-inset-bottom));margin-top:30px}
+
+  .toast{position:fixed;left:50%;top:calc(48px + env(safe-area-inset-top));transform:translate(-50%,-140px);background:var(--ink);color:var(--bg);
+         font:inherit;letter-spacing:.14em;padding:7px 14px;border:0;z-index:10;transition:transform .3s steps(3)}
+  .toast.show{transform:translate(-50%,0)}
+
+  .lb{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:88%;object-fit:contain}
+  .lb p{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><div class="bar-in">
+    <span class="bar-en" id="barEn">Less Artificial Intelligence.<br>More Human Experience.</span>
+    <span id="now">--:--:--</span>
+</div></div>
+<div class="wrap" id="root">
+  <div class="bar-spacer" id="barSpacer"></div>
+
+  <header>
+    <h1 id="title"><span>AIを閉じよ、</span><span>町へ出よう。</span></h1>
+    <div class="tools">
+      <span class="en" id="count"></span>
+      <button class="sort" id="sortBtn">OLDEST ↓</button>
+    </div>
+  </header>
+
+  <main id="tl"></main>
+  <div id="endMark"></div>
+
+  <footer><span class="en" id="footL">To be continued</span><span class="en">Auto refresh 60s</span></footer>
+</div>
+<button class="toast" id="toast"></button>
+<div class="lb" id="lb"><img alt=""><p class="en">Tap to close / とじる</p></div>
+
+<!-- posts.json が読めないとき用の予備データ（通常は空のまま） -->
+<script type="application/json" id="fallback">null</script>
+
+<script>
+(() => {
+  const REFRESH_MS = 60 * 1000;   // 60秒ごとに新しい投稿を確認
+  const LIVE_HOURS = 3;           // 最後の投稿から3時間以内なら「REC」点滅
+  let data = null, newestFirst = false, knownCount = null;
+  const $ = id => document.getElementById(id);
+  const pad = (n, l = 2) => String(n).padStart(l, '0');
+
+  async function load() {
+    let d = null;
+    try {
+      const r = await fetch('posts.json?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) d = await r.json();
+    } catch (e) {}
+    if (!d) d = JSON.parse($('fallback').textContent);
+    if (!d) return;
+    const prev = knownCount;
+    data = d;
+    data.posts = (data.posts || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
+    knownCount = data.posts.length;
+    if (prev !== null && knownCount > prev) toast(knownCount - prev);
+    render();
+  }
+
+  const tz = () => (data && data.timezone) || 'Asia/Tokyo';
+  function parts(date) {
+    const o = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: tz(), year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+      .formatToParts(date).forEach(p => o[p.type] = p.value);
+    if (o.hour === '24') o.hour = '00';
+    return o;
+  }
+
+  function ago(d) {
+    const m = Math.floor((Date.now() - d) / 60000);
+    if (m < 1) return ['いま', 'Just now'];
+    if (m < 60) return [m + '分前', m + ' min ago'];
+    const h = Math.floor(m / 60);
+    if (h < 24) return [h + '時間前', h + ' hr ago'];
+    const dd = Math.floor(h / 24);
+    return [dd + '日前', dd + ' days ago'];
+  }
+  const agoHtml = d => { const [ja, en] = ago(d); return `${ja} <span class="en">/ ${en}</span>`; };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  function render() {
+    const posts = data.posts;
+    const title = data.title || 'AIを閉じよ、町へ出よう。';
+    document.title = title;
+    $('title').innerHTML = esc(title).split('、').map((x, i, arr) => `<span>${x}${i < arr.length - 1 ? '、' : ''}</span>`).join('');
+    $('barEn').innerHTML = esc(data.titleEn || '').split(/(?<=\.)\s+/).join('<br>');
+
+    const last = posts.length ? new Date(posts[posts.length - 1].time) : null;
+    const ended = data.status === 'ended';
+    const live = !ended && last && (Date.now() - last) < LIVE_HOURS * 3600e3;
+    $('count').textContent = `${posts.length} posts / ${posts.length}件`;
+
+    const a = data.author || {};
+    const list = newestFirst ? posts.slice().reverse() : posts;
+    const nx = data.next || {};
+    const teaser = ended ? '' : `
+      <div class="next">
+        <div class="frame">${pad(posts.length + 1, 2)}</div>
+        <div>
+          <div class="en">Next frame / 次の一枚</div>
+          <div class="t dots">現像中</div>
+          ${nx.text ? `<div class="teaser">「${esc(nx.text)}」</div>` : ''}
+          ${nx.textEn ? `<div class="en">${esc(nx.textEn)}</div>` : ''}
+        </div>
+      </div>`;
+    const body = list.map((p, i) => {
+      const d = new Date(p.time), t = parts(d);
+      const no = posts.indexOf(p) + 1;
+      const fig = p.photo ? `
+        <figure data-src="${esc(p.photo)}">
+          <img src="${esc(p.photo)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''} alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')">
+          ${p.place ? `<span class="place">${esc(p.place)}</span>` : ''}
+          <span class="frame-no"><small>No.</small>${pad(no, 2)}</span>
+        </figure>` : '';
+      const say = (p.text || p.textEn) ? `
+        <div class="say">
+          <img class="ava" src="${esc(a.avatar || 'avatar.png')}" alt="">
+          <div class="say-body">
+            <span class="who en">${esc(a.name || 'Me')}</span>
+            <div class="bubble">
+              ${p.text ? `<p class="memo">${esc(p.text)}</p>` : ''}
+              ${p.textEn ? `<p class="memo-en en">${esc(p.textEn)}</p>` : ''}
+            </div>
+          </div>
+        </div>` : '';
+      return `<article class="post" style="animation-delay:${Math.min(i, 5) * 80}ms">
+        <div class="head">
+          ${p.photo ? '' : `<span class="no">No.${pad(no, 2)}</span>`}
+          <span class="clock">${t.hour}:${t.minute}</span>
+          <span class="ago" data-t="${d.getTime()}">${agoHtml(d)}</span>
+        </div>
+        ${fig}${say}
+      </article>`;
+    }).join('');
+    $('tl').innerHTML = (newestFirst ? teaser + body : body + teaser) || '<p class="empty">出発を待っています<br><span class="en">Waiting for departure</span></p>';
+
+    $('endMark').innerHTML = ended ? '<p class="end"><b>おわり</b><span class="en">End of roll</span></p>' : '';
+    $('footL').textContent = ended ? 'End of roll' : 'To be continued';
+    $('sortBtn').textContent = newestFirst ? 'NEWEST ↓' : 'OLDEST ↓';
+  }
+
+  // 毎秒：右上の時計／30秒ごと：「何分前」を更新
+  let n = 0;
+  function tick() {
+    const p = parts(new Date());
+    $('now').textContent = `${p.hour}:${p.minute}:${p.second}`;
+    if (n++ % 30 === 0) document.querySelectorAll('.ago[data-t]').forEach(el => el.innerHTML = agoHtml(+el.dataset.t));
+  }
+  function toast(k) {
+    const t = $('toast');
+    t.textContent = `NEW ${k} / 新着 ${k}件`;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  $('toast').onclick = () => { const el = document.querySelectorAll('.post'); const t = newestFirst ? el[0] : el[el.length - 1]; if (t) t.scrollIntoView({ behavior: 'smooth' }); };
+  $('sortBtn').onclick = () => { newestFirst = !newestFirst; render(); };
+  $('tl').addEventListener('click', e => {
+    const f = e.target.closest('figure');
+    if (!f) return;
+    $('lb').querySelector('img').src = f.dataset.src;
+    $('lb').classList.add('open');
+  });
+  $('lb').onclick = () => $('lb').classList.remove('open');
+
+  // ヘッダー：スクロールしたら小さく（高さは予約しておくので画面はずれない）
+  const bar = $('bar'), spacer = $('barSpacer');
+  const fit = () => { if (!bar.classList.contains('compact')) spacer.style.height = bar.offsetHeight + 'px'; };
+  addEventListener('scroll', () => {
+    const c = bar.classList.contains('compact');
+    if (!c && scrollY > 60) bar.classList.add('compact');
+    else if (c && scrollY < 20) bar.classList.remove('compact');
+  }, { passive: true });
+  addEventListener('resize', fit); fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  tick(); setInterval(tick, 1000);
+  load(); setInterval(load, REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "title": "AIを閉じよ、町へ出よう。",
+  "titleEn": "Less Artificial Intelligence. More Human Experience.",
+  "timezone": "Asia/Tokyo",
+  "status": "live",
+  "author": {
+    "name": "Yoshi",
+    "avatar": "avatar.png"
+  },
+  "posts": [
+    {
+      "time": "2026-12-12T14:41:00+09:00",
+      "photo": "photos/20261212-1456.jpg",
+      "text": "とりあえず空港に向かって歩く。計画はなし。",
+      "textEn": "Walking toward the airport for now. No plan.",
+      "place": ""
+    },
+    {
+      "time": "2026-12-12T14:56:30+09:00",
+      "photo": "photos/20261212-1456b.jpg",
+      "text": "とりあえず着いたらどうすんだ、しか考えてない。",
+      "textEn": "All I'm thinking is: what do I do when I get there?",
+      "place": ""
+    },
+    {
+      "time": "2026-12-12T15:03:00+09:00",
+      "photo": "photos/20261212-1503.jpg",
+      "text": "何を言っているかわからねえと思うが、空港にいたわ。",
+      "textEn": "You probably have no idea what I'm talking about, but I'm at the airport.",
+      "place": ""
+    },
+    {
+      "time": "2026-12-12T15:24:00+09:00",
+      "photo": "photos/20261212-1524.jpg",
+      "text": "空港に着いたので腹ごしらえ。",
+      "textEn": "Made it to the airport. Time to eat.",
+      "place": ""
+    },
+    {
+      "time": "2026-12-12T15:32:00+09:00",
+      "photo": "photos/20261212-1532.jpg",
+      "text": "どれにしよう。とりあえず寒くなさそうな西のエリアかな。",
+      "textEn": "Which one should I pick? Somewhere warm in the west, I guess.",
+      "place": ""
+    },
+    {
+      "time": "2026-12-12T15:46:00+09:00",
+      "photo": "photos/20261212-1546m.jpg",
+      "pos": "30% 50%",
+      "text": "きみにきめた。坂本龍馬に会いに行きます！",
+      "textEn": "I choose you. I'm going to meet Sakamoto Ryoma!",
+      "place": ""
+    }
+  ],
+  "next": {
+    "text": "着いたら決める",
+    "textEn": "Will decide when I get there"
+  }
+}

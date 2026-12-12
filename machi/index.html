@@ -54,6 +54,7 @@
   .head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
   .no{color:var(--mute);letter-spacing:.14em;font-size:10px}
   .clock{font-size:15px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .clock .dt{font-size:11px;color:var(--mute);letter-spacing:.08em;margin-right:4px}
   .ago{margin-left:auto}
 
   /* 写真：スマホの横幅いっぱい・4:5にトリミング */
@@ -205,6 +206,9 @@
     const body = list.map((p, i) => {
       const d = new Date(p.time), t = parts(d);
       const no = posts.indexOf(p) + 1;
+      const prevP = no > 1 ? posts[no - 2] : null;
+      const pt = prevP ? parts(new Date(prevP.time)) : null;
+      const newDay = pt && (pt.day !== t.day || pt.month !== t.month);
       const fig = p.photo ? `
         <figure data-src="${esc(p.photo)}">
           <img src="${esc(p.photo)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''} alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')">
@@ -225,7 +229,7 @@
       return `<article class="post" style="animation-delay:${Math.min(i, 5) * 80}ms">
         <div class="head">
           ${p.photo ? '' : `<span class="no">No.${pad(no, 2)}</span>`}
-          <span class="clock">${t.hour}:${t.minute}</span>
+          <span class="clock">${newDay ? `<span class="dt">${t.month}.${t.day}</span> ` : ''}${t.hour}:${t.minute}</span>
           <span class="ago" data-t="${d.getTime()}">${agoHtml(d)}</span>
         </div>
         ${fig}${say}

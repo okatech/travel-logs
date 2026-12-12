@@ -149,6 +149,13 @@
       "photo": "photos/20261212-2203.webp",
       "text": "読書しながら、おやすみなさい。Zzz.",
       "textEn": "Reading a little, then lights out. Good night. Zzz."
+    },
+    {
+      "time": "2026-12-13T07:19:00+09:00",
+      "photo": "photos/20261213-0719.webp",
+      "pos": "50% 45%",
+      "text": "さあ、出発、次は桂浜へ。",
+      "textEn": "Time to set off. Next stop: Katsurahama."
     }
   ],
   "next": {

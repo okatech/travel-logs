@@ -172,11 +172,18 @@
       "textEn": "Bought some sweet potato tempura at the market. Munch, munch."
     },
     {
-      "time": "2026-12-13T08:29:00+09:00",
-      "photo": "photos/20261213-0829.webp",
+      "time": "2026-12-13T07:45:00+09:00",
+      "photo": "photos/20261213-0745.webp",
       "pos": "50% 60%",
       "text": "朝日に照らされる土佐湾",
       "textEn": "Tosa Bay, lit by the morning sun."
+    },
+    {
+      "time": "2026-12-13T08:00:00+09:00",
+      "photo": "photos/20261213-0800.webp",
+      "pos": "50% 45%",
+      "text": "龍馬が脱藩した時に立ち寄った（伝承）。",
+      "textEn": "Said to be a place Ryoma stopped at when he left his domain (so the legend goes)."
     },
     {
       "time": "2026-12-13T08:30:00+09:00",

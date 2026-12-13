@@ -172,6 +172,12 @@
       "textEn": "Bought some sweet potato tempura at the market. Munch, munch."
     },
     {
+      "time": "2026-12-13T07:55:00+09:00",
+      "photo": "photos/20261213-0830-shrine.webp",
+      "text": "この怪しげな神社に到着",
+      "textEn": "Arrived at this rather mysterious-looking shrine."
+    },
+    {
       "time": "2026-12-13T08:00:00+09:00",
       "photo": "photos/20261213-0800.webp",
       "pos": "50% 45%",
@@ -184,12 +190,6 @@
       "pos": "50% 60%",
       "text": "朝日に照らされる土佐湾がきれい。",
       "textEn": "Tosa Bay lit by the morning sun. Beautiful."
-    },
-    {
-      "time": "2026-12-13T08:30:00+09:00",
-      "photo": "photos/20261213-0830-shrine.webp",
-      "text": "この怪しげな神社に到着",
-      "textEn": "Arrived at this rather mysterious-looking shrine."
     },
     {
       "time": "2026-12-13T08:37:00+09:00",

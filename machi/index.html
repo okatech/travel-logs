@@ -57,7 +57,10 @@
   .head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
   .no{color:var(--mute);letter-spacing:.14em;font-size:10px}
   .clock{font-size:15px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
-  .clock .dt{font-size:11px;color:var(--mute);letter-spacing:.08em;margin-right:4px}
+  /* 日付の区切り（その日の最初の投稿の上に1行） */
+  .day{display:flex;align-items:center;gap:12px;margin:34px 0 -6px;color:var(--mute);font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+  .day::after{content:"";flex:1;border-top:1px solid var(--rule)}
+  #tl > .day:first-child{margin-top:22px}
   .ago{margin-left:auto}
 
   /* 写真：スマホの横幅いっぱい・4:5にトリミング */
@@ -144,7 +147,7 @@
 (() => {
   const REFRESH_MS = 60 * 1000;   // 60秒ごとに新しい投稿を確認
   const LIVE_HOURS = 3;           // 最後の投稿から3時間以内なら「REC」点滅
-  const PAGE_V = 6;
+  const PAGE_V = 7;
   let data = null, newestFirst = false, knownCount = null, lastSig = '';
   const $ = id => document.getElementById(id);
   const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -182,6 +185,14 @@
     if (o.hour === '24') o.hour = '00';
     return o;
   }
+
+  function dayLabel(date) {
+    const o = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: tz(), weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })
+      .formatToParts(date).forEach(p => o[p.type] = p.value);
+    return `${o.weekday} ${o.day} ${o.month} ${o.year}`.toUpperCase();
+  }
+  const dayKey = date => { const t = parts(date); return t.year + t.month + t.day; };
 
   function ago(d) {
     const m = Math.floor((Date.now() - d) / 60000);
@@ -223,9 +234,9 @@
     const body = list.map((p, i) => {
       const d = new Date(p.time), t = parts(d);
       const no = posts.indexOf(p) + 1;
-      const prevP = no > 1 ? posts[no - 2] : null;
-      const pt = prevP ? parts(new Date(prevP.time)) : null;
-      const newDay = pt && (pt.day !== t.day || pt.month !== t.month);
+      const prevShown = i > 0 ? list[i - 1] : null;
+      const newDay = !prevShown || dayKey(new Date(prevShown.time)) !== dayKey(d);
+      const divider = newDay ? `<p class="day">${dayLabel(d)}</p>` : '';
       const fig = p.video ? `
         <figure class="vid" style="aspect-ratio:${esc(p.ratio || '16/9')}">
           <video src="${esc(p.video)}"${p.photo ? ` poster="${esc(p.photo)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>
@@ -248,10 +259,10 @@
             </div>
           </div>
         </div>` : '';
-      return `<article class="post" style="animation-delay:${Math.min(i, 5) * 80}ms">
+      return divider + `<article class="post" style="animation-delay:${Math.min(i, 5) * 80}ms">
         <div class="head">
           ${(p.photo || p.video) ? '' : `<span class="no">No.${pad(no, 2)}</span>`}
-          <span class="clock">${newDay ? `<span class="dt">${t.month}.${t.day}</span> ` : ''}${t.hour}:${t.minute}</span>
+          <span class="clock">${t.hour}:${t.minute}</span>
           ${ended ? '' : `<span class="ago" data-t="${d.getTime()}">${agoHtml(d)}</span>`}
         </div>
         ${fig}${say}

@@ -7,35 +7,153 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>TRAVEL LOG</title>
+<title>AIを捨てよ、町へ出よう。 — TRAVEL LOG</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5.3.2/index.css">
 <style>
   :root{--bg:#F3F1EB;--ink:#1F1E1B;--mute:#8E8A81;--rule:#D6D2C7;--pad:16px}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:"DotGothic16",ui-monospace,monospace;font-size:13px;line-height:1.8;letter-spacing:.05em;-webkit-text-stroke:.35px currentColor}
-  .wrap{max-width:480px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) var(--pad) 40px}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"DotGothic16",ui-monospace,"Hiragino Kaku Gothic ProN",monospace;
+       font-size:13px;line-height:1.8;letter-spacing:.05em;-webkit-text-stroke:.35px currentColor}
+  .wrap{max-width:480px;margin:0 auto;padding:0 var(--pad) 40px}
   .en{color:var(--mute);letter-spacing:.12em;text-transform:uppercase;font-size:10px}
-  h1{font-weight:400;font-size:18px;letter-spacing:.14em}
-  header{border-bottom:1px solid var(--ink);padding-bottom:12px}
-  ul{list-style:none}
-  li{border-bottom:1px dashed var(--rule)}
-  a,.off{display:flex;align-items:baseline;gap:12px;padding:14px 0;color:inherit;text-decoration:none}
-  .date{flex:none;width:52px;font-variant-numeric:tabular-nums}
-  .t{flex:1}
-  .off{color:var(--mute)}
-  a .go{color:var(--mute)}
+
+  /* 上のバー（旅のページと同じ） */
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 9px;border-bottom:1px dashed var(--rule)}
+  .bar-in{max-width:480px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .bar-en{font-size:10px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase}
+  #now{font-variant-numeric:tabular-nums;letter-spacing:.12em}
+
+  /* タイトル */
+  header{padding:26px 0 14px;border-bottom:1px solid var(--ink)}
+  h1{font-weight:400;font-size:30px;line-height:1.35;letter-spacing:.06em;-webkit-text-stroke:.9px currentColor}
+  h1 span{display:block}
+  .tools{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
+
+  /* 旅のチケット（ロール） */
+  .label{display:flex;align-items:center;gap:12px;margin:30px 0 16px;color:var(--mute);font-size:11px;letter-spacing:.18em}
+  .label::after{content:"";flex:1;border-top:1px solid var(--rule)}
+  .tk{display:block;color:inherit;text-decoration:none;margin-bottom:20px;--cut:71%;
+      filter:drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line)) drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line));--line:var(--mute)}
+  .tk.now{--line:var(--ink);filter:drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink)) drop-shadow(4px 4px 0 var(--ink))}
+  .tk:active{transform:translate(2px,2px)}
+  .pass{display:flex;background:#FBFAF6;
+        -webkit-mask:radial-gradient(circle 9px at var(--cut) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at var(--cut) 100%,transparent 97%,#000) bottom/100% 51% no-repeat;
+                mask:radial-gradient(circle 9px at var(--cut) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at var(--cut) 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+  .main{width:var(--cut);flex:none;padding:12px 12px 12px 14px;min-width:0}
+  .stub{flex:1;padding:12px 10px;border-left:2px dashed var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:6px}
+  .k{font-size:9px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;line-height:1.4}
+  .v{font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;line-height:1.5;white-space:nowrap}
+  .route{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:6px 0 10px}
+  .ap .code{font-size:28px;line-height:1.1;letter-spacing:.06em;-webkit-text-stroke:.9px currentColor}
+  .ap .city{font-size:11px;letter-spacing:.06em;white-space:nowrap}
+  .ap.to{text-align:right}
+  .arrow{flex:1;align-self:center;border-top:2px dotted var(--mute);position:relative;margin:0 2px 14px}
+  .arrow::after{content:"";position:absolute;right:-2px;top:-6px;border:5px solid transparent;border-left:7px solid var(--mute);border-right:0}
+  .fields{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--rule);padding-top:8px}
+  .roll-no{font-size:30px;line-height:1;letter-spacing:.04em;-webkit-text-stroke:.9px currentColor;margin-top:2px}
+  .st{font-size:10px;letter-spacing:.1em;border:1px solid currentColor;padding:0 5px;line-height:1.7;white-space:nowrap}
+  .tk.now .st{background:var(--ink);color:#FBFAF6;border-color:var(--ink);-webkit-text-stroke:0}
+  .bars{width:100%;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
+  .tk.end{color:var(--mute)}
+  .tk.end .bars{opacity:.45}
+  .tk.end .st{font-size:9px;letter-spacing:.2em;padding:0 6px}
+  .open{font-size:9px;letter-spacing:.16em;color:var(--mute)}
+
+  /* それ以前 */
+  .old{list-style:none;border-top:1px dashed var(--rule)}
+  .old li{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--rule);color:var(--mute)}
+  .old .d{width:52px;flex:none;font-variant-numeric:tabular-nums}
+  footer{display:flex;justify-content:space-between;margin-top:30px}
 </style>
+<link rel="stylesheet" href="./machi/Suteyo.css">
 </head>
 <body>
+<div class="bar"><div class="bar-in">
+  <span class="bar-en">Less Artificial Intelligence.<br>More Human Experience.</span>
+  <span id="now">--:--:--</span>
+</div></div>
 <div class="wrap">
   <header>
-    <h1>TRAVEL LOG</h1>
-    <span class="en">旅の記録 / Yoshi</span>
+    <h1 id="title"><span>AIを捨てよ、</span><span>町へ出よう。</span></h1>
+    <div class="tools">
+      <span class="en">Travel log / Yoshi</span>
+      <span class="en" id="rollCount"></span>
+    </div>
   </header>
-  <ul>
-    <li><a href="machi/"><span class="date">12.12</span><span class="t">AIを捨てよ、町へ出よう。<br><span class="en">Drop the AI, hit the streets.</span></span><span class="go">→</span></a></li>
-    <li><span class="off"><span class="date">11.19</span><span class="t">京都<br><span class="en">Kyoto — closed</span></span></span></li>
+
+  <p class="label">TICKETS / トラベルログ</p>
+  <main id="rolls"></main>
+
+  <p class="label">BEFORE / それ以前</p>
+  <ul class="old">
+    <li><span class="d">11.19</span><span>京都<br><span class="en">Kyoto — closed</span></span></li>
   </ul>
+
+  <footer><span class="en">Tap a ticket to open</span><span class="en">Auto refresh 60s</span></footer>
 </div>
+
+<script>
+(() => {
+  // 旅の一覧（新しい旅を上に足す。roll はチケット番号）。from/to は空港の3文字コードと地名。
+  const TRIPS = [
+    { dir: 'ishigaki', roll: '02', from: ['TYO', '東京'], to: ['ISG', '石垣島'], date: '14 DEC 2026' },
+    { dir: 'machi',    roll: '01', from: ['TYO', '東京'], to: ['KCZ', '高知'],   date: '12–13 DEC 2026' },
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const hm = iso => { const d = new Date(iso); return isNaN(d) ? '' :
+    new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', hour:'2-digit', minute:'2-digit', hour12:false}).format(d); };
+
+  async function load(t) {
+    try {
+      const r = await fetch(`${t.dir}/posts.json?t=${Date.now()}`, {cache:'no-store'});
+      return r.ok ? await r.json() : null;
+    } catch { return null; }
+  }
+
+  function card(t, data) {
+    const posts = (data?.posts || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
+    const ended = data?.status === 'ended';
+    const kind = ended ? 'end' : posts.length ? 'now' : 'soon';
+    const st = {end:'DONE', now:'旅中 NOW', soon:'予定 SOON'}[kind];
+    const last = posts[posts.length - 1];
+    const lastT = kind === 'now' && last ? hm(last.time) : kind === 'end' ? 'END' : '--:--';
+    return `<a class="tk ${kind}" href="${t.dir}/"><div class="pass">
+      <div class="main">
+        <div class="k">Boarding pass · トラベルログ</div>
+        <div class="route">
+          <div class="ap"><div class="code">${esc(t.from[0])}</div><div class="city">${esc(t.from[1])}</div></div>
+          <div class="arrow"></div>
+          <div class="ap to"><div class="code">${esc(t.to[0])}</div><div class="city">${esc(t.to[1])}</div></div>
+        </div>
+        <div class="fields">
+          <div><div class="k">Date</div><div class="v">${esc(t.date)}</div></div>
+          <div><div class="k">Posts</div><div class="v">${posts.length}</div></div>
+          <div><div class="k">Last</div><div class="v">${lastT}</div></div>
+        </div>
+      </div>
+      <div class="stub">
+        <div><div class="k">Ticket</div><div class="roll-no">${esc(t.roll)}</div></div>
+        <span class="st">${st}</span>
+        <div class="bars"></div>
+        <div class="open">OPEN →</div>
+      </div>
+    </div></a>`;
+  }
+
+  async function render() {
+    const datas = await Promise.all(TRIPS.map(load));
+    $('rolls').innerHTML = TRIPS.map((t, i) => card(t, datas[i])).join('');
+    $('rollCount').textContent = `${TRIPS.length} TICKETS`;
+  }
+
+  function tick() {
+    $('now').textContent = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).format(new Date());
+  }
+  tick(); setInterval(tick, 1000);
+  render(); setInterval(render, 60 * 1000);
+})();
+</script>
 </body>
 </html>

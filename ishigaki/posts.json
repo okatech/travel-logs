@@ -1,0 +1,16 @@
+{
+  "v": 8,
+  "title": "AIを捨てよ、町へ出よう。",
+  "titleEn": "Less Artificial Intelligence. More Human Experience.",
+  "timezone": "Asia/Tokyo",
+  "status": "live",
+  "author": {
+    "name": "Yoshi",
+    "avatar": "../machi/avatar.png"
+  },
+  "next": {
+    "text": "",
+    "textEn": ""
+  },
+  "posts": []
+}

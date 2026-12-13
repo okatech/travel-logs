@@ -1,7 +1,19 @@
 {
-  "v": 8,
+  "v": 9,
   "title": "AIを捨てよ、町へ出よう。",
   "titleEn": "Less Artificial Intelligence. More Human Experience.",
+  "trip": {
+    "no": "02",
+    "from": [
+      "TYO",
+      "東京"
+    ],
+    "to": [
+      "ISG",
+      "石垣島"
+    ],
+    "date": "14 DEC 2026"
+  },
   "timezone": "Asia/Tokyo",
   "status": "live",
   "author": {

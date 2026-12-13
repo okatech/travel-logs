@@ -1,6 +1,18 @@
 {
   "title": "AIを捨てよ、町へ出よう。",
   "titleEn": "Less Artificial Intelligence. More Human Experience.",
+  "trip": {
+    "no": "01",
+    "from": [
+      "TYO",
+      "東京"
+    ],
+    "to": [
+      "KCZ",
+      "高知"
+    ],
+    "date": "12–13 DEC 2026"
+  },
   "timezone": "Asia/Tokyo",
   "status": "ended",
   "author": {
@@ -286,5 +298,5 @@
     "text": "着いたら決める",
     "textEn": "Will decide when I get there"
   },
-  "v": 8
+  "v": 9
 }

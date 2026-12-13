@@ -42,6 +42,13 @@
   .bar-en{font-size:10px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;min-width:0}
   #now{font-variant-numeric:tabular-nums;letter-spacing:.12em}
 
+  /* ── どの旅のページか（文字だけ。右の「← TICKETS」で一覧へ） ── */
+  .trip{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+  .trip[hidden]{display:none}
+  .trip-place{font-size:18px;letter-spacing:.1em;-webkit-text-stroke:.6px currentColor}
+  .trip-meta{margin-left:8px}
+  .trip a{color:var(--mute);text-decoration:none;white-space:nowrap;padding:4px 0}
+
   /* ── タイトル ── */
   header{padding:26px 0 14px;border-bottom:1px solid var(--ink)}
   .kicker{display:flex;gap:10px;margin-bottom:12px}
@@ -127,6 +134,7 @@
 
   <header>
     <h1 id="title"><span>AIを捨てよ、</span><span>町へ出よう。</span></h1>
+    <div class="trip" id="trip" hidden></div>
     <div class="tools">
       <span class="en" id="count"></span>
       <button class="sort" id="sortBtn">OLDEST ↓</button>
@@ -148,7 +156,7 @@
 (() => {
   const REFRESH_MS = 60 * 1000;   // 60秒ごとに新しい投稿を確認
   const LIVE_HOURS = 3;           // 最後の投稿から3時間以内なら「REC」点滅
-  const PAGE_V = 8;
+  const PAGE_V = 9;
   let data = null, newestFirst = false, knownCount = null, lastSig = '';
   const $ = id => document.getElementById(id);
   const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -210,7 +218,10 @@
   function render() {
     const posts = data.posts;
     const title = data.title || 'AIを捨てよ、町へ出よう。';
-    document.title = title;
+    const tr = data.trip;                       // 旅の情報（posts.json の trip）。無ければ帯は出さない
+    document.title = tr ? `${tr.to[1]} — ${title}` : title;
+    $('trip').hidden = !tr;
+    if (tr) $('trip').innerHTML = `<span><span class="trip-place">${esc(tr.to[1])}</span><span class="en trip-meta">${esc(tr.date)} · TICKET ${esc(tr.no)}</span></span><a class="en" href="../">← TICKETS</a>`;
     if (!$('title').querySelector('svg')) $('title').innerHTML = esc(title).split('、').map((x, i, arr) => `<span>${x}${i < arr.length - 1 ? '、' : ''}</span>`).join('');
     $('barEn').innerHTML = esc(data.titleEn || '').split(/(?<=\.)\s+/).join('<br>');
 

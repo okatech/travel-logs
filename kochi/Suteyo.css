@@ -1,4 +1,4 @@
-/* 05  散歩道  /  05 対角配置  |  travel-logs / machi  |  index.html の既存スタイルの後に読み込む */
+/* 05  散歩道  /  05 対角配置  |  travel-logs  |  index.html の既存スタイルの後に読み込む */
 @supports (aspect-ratio: 1 / 1) and ((mask-image: linear-gradient(black, black)) or (-webkit-mask-image: linear-gradient(black, black))) {
   @media screen and (forced-colors: none) {
     .wrap > header {

@@ -2,5 +2,6 @@
 
 Yoshiの旅の記録置き場。旅ごとにフォルダを分けて公開しています。
 
-- machi/ … AIを閉じよ、町へ出よう。（2026.12.12〜）
-  https://okatech.github.io/travel-logs/machi/
+- kochi/ … 高知（2026.12.12〜13）  https://okatech.github.io/travel-logs/kochi/
+- ishigaki/ … 石垣島（2026.12.14）  https://okatech.github.io/travel-logs/ishigaki/
+- machi/ … 旧URL。kochi/ へ自動で移動

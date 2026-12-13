@@ -140,7 +140,7 @@
 (() => {
   const REFRESH_MS = 60 * 1000;   // 60秒ごとに新しい投稿を確認
   const LIVE_HOURS = 3;           // 最後の投稿から3時間以内なら「REC」点滅
-  const PAGE_V = 3;
+  const PAGE_V = 4;
   let data = null, newestFirst = false, knownCount = null, lastSig = '';
   const $ = id => document.getElementById(id);
   const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -248,7 +248,7 @@
         <div class="head">
           ${(p.photo || p.video) ? '' : `<span class="no">No.${pad(no, 2)}</span>`}
           <span class="clock">${newDay ? `<span class="dt">${t.month}.${t.day}</span> ` : ''}${t.hour}:${t.minute}</span>
-          <span class="ago" data-t="${d.getTime()}">${agoHtml(d)}</span>
+          ${ended ? '' : `<span class="ago" data-t="${d.getTime()}">${agoHtml(d)}</span>`}
         </div>
         ${fig}${say}
       </article>`;

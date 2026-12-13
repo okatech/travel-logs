@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>AIを閉じよ、町へ出よう。</title>
+<title>AIを捨てよ、町へ出よう。</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5.3.2/index.css">
 <style>
   :root{
@@ -114,7 +114,7 @@
   .lb img{max-width:100%;max-height:88%;object-fit:contain}
   .lb p{margin-top:12px}
 </style>
-<link rel="stylesheet" href="./Sanpo05-05.css">
+<link rel="stylesheet" href="./Suteyo.css">
 </head>
 <body>
 <div class="bar" id="bar"><div class="bar-in">
@@ -125,7 +125,7 @@
   <div class="bar-spacer" id="barSpacer"></div>
 
   <header>
-    <h1 id="title"><span>AIを閉じよ、</span><span>町へ出よう。</span></h1>
+    <h1 id="title"><span>AIを捨てよ、</span><span>町へ出よう。</span></h1>
     <div class="tools">
       <span class="en" id="count"></span>
       <button class="sort" id="sortBtn">OLDEST ↓</button>
@@ -147,7 +147,7 @@
 (() => {
   const REFRESH_MS = 60 * 1000;   // 60秒ごとに新しい投稿を確認
   const LIVE_HOURS = 3;           // 最後の投稿から3時間以内なら「REC」点滅
-  const PAGE_V = 7;
+  const PAGE_V = 8;
   let data = null, newestFirst = false, knownCount = null, lastSig = '';
   const $ = id => document.getElementById(id);
   const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -208,7 +208,7 @@
 
   function render() {
     const posts = data.posts;
-    const title = data.title || 'AIを閉じよ、町へ出よう。';
+    const title = data.title || 'AIを捨てよ、町へ出よう。';
     document.title = title;
     if (!$('title').querySelector('svg')) $('title').innerHTML = esc(title).split('、').map((x, i, arr) => `<span>${x}${i < arr.length - 1 ? '、' : ''}</span>`).join('');
     $('barEn').innerHTML = esc(data.titleEn || '').split(/(?<=\.)\s+/).join('<br>');

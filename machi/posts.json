@@ -1,5 +1,5 @@
 {
-  "title": "AIを閉じよ、町へ出よう。",
+  "title": "AIを捨てよ、町へ出よう。",
   "titleEn": "Less Artificial Intelligence. More Human Experience.",
   "timezone": "Asia/Tokyo",
   "status": "ended",
@@ -286,5 +286,5 @@
     "text": "着いたら決める",
     "textEn": "Will decide when I get there"
   },
-  "v": 7
+  "v": 8
 }

@@ -266,6 +266,13 @@
       "pos": "25% 50%",
       "text": "鯖鮨、これ食べて東京に帰ろう。",
       "textEn": "Mackerel sushi. Eat this, then head back to Tokyo."
+    },
+    {
+      "time": "2026-12-13T11:05:00+09:00",
+      "photo": "photos/20261213-1105.webp",
+      "pos": "50% 60%",
+      "text": "さんざん苦労して、これっぱかしさ。",
+      "textEn": "After all that hard work, this is all I've got to show for it."
     }
   ],
   "next": {

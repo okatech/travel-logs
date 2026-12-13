@@ -63,6 +63,8 @@
   figure img.ok{opacity:1}
   figure video{width:100%;height:100%;object-fit:cover;display:block;background:#E3E0D8}
   figure.vid{cursor:pointer}
+  figure .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;display:none;align-items:center;justify-content:center;background:rgba(31,30,27,.72);color:#F3F1EB;font-size:20px;padding-left:4px;box-sizing:border-box;pointer-events:none}
+  figure.vid.paused .play{display:flex}
   /* ファインダーの四隅 */
   figure::before,figure::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(255,255,255,.85);pointer-events:none}
   figure::before{top:12px;left:12px;border-right:0;border-bottom:0}
@@ -138,7 +140,8 @@
 (() => {
   const REFRESH_MS = 60 * 1000;   // 60秒ごとに新しい投稿を確認
   const LIVE_HOURS = 3;           // 最後の投稿から3時間以内なら「REC」点滅
-  let data = null, newestFirst = false, knownCount = null;
+  const PAGE_V = 3;
+  let data = null, newestFirst = false, knownCount = null, lastSig = '';
   const $ = id => document.getElementById(id);
   const pad = (n, l = 2) => String(n).padStart(l, '0');
 
@@ -150,6 +153,14 @@
     } catch (e) {}
     if (!d) d = JSON.parse($('fallback').textContent);
     if (!d) return;
+    // ページ本体が更新されたら、開きっぱなしの画面も自動で読み込み直す（1回だけ）
+    if (d.v && d.v !== PAGE_V) {
+      try { if (sessionStorage.getItem('reloaded_v') !== String(d.v)) { sessionStorage.setItem('reloaded_v', String(d.v)); location.reload(); return; } } catch (e) {}
+    }
+    // 中身が前回と同じなら描き直さない（動画が1分ごとに最初に戻るのを防ぐ）
+    const sig = JSON.stringify(d);
+    if (sig === lastSig) return;
+    lastSig = sig;
     const prev = knownCount;
     data = d;
     data.posts = (data.posts || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
@@ -214,6 +225,7 @@
       const fig = p.video ? `
         <figure class="vid" style="aspect-ratio:${esc(p.ratio || '16/9')}">
           <video src="${esc(p.video)}"${p.photo ? ` poster="${esc(p.photo)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>
+          <span class="play" aria-hidden="true">▶</span>
           <span class="frame-no"><small>No.</small>${pad(no, 2)}</span>
         </figure>` : p.photo ? `
         <figure data-src="${esc(p.photo)}">
@@ -272,6 +284,11 @@
     $('lb').classList.add('open');
   });
   $('lb').onclick = () => $('lb').classList.remove('open');
+  // 動画の再生／停止に合わせて ▶ を出し入れ（自動再生が止められている端末でも、タップで再生できる）
+  const syncVid = v => { const f = v.closest('figure'); if (f) f.classList.toggle('paused', v.paused); };
+  ['play', 'pause', 'playing', 'loadeddata'].forEach(ev => $('tl').addEventListener(ev, e => { if (e.target.tagName === 'VIDEO') syncVid(e.target); }, true));
+  const syncAll = () => document.querySelectorAll('figure.vid video').forEach(syncVid);
+  setInterval(syncAll, 1500);
 
   // ヘッダー：スクロールしたら小さく（高さは予約しておくので画面はずれない）
   const bar = $('bar'), spacer = $('barSpacer');

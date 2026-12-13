@@ -1,5 +1,5 @@
 {
-  "v": 9,
+  "v": 10,
   "title": "AIを捨てよ、町へ出よう。",
   "titleEn": "Less Artificial Intelligence. More Human Experience.",
   "trip": {
@@ -12,6 +12,7 @@
       "ISG",
       "石垣島"
     ],
+    "en": "Ishigaki",
     "date": "14 DEC 2026"
   },
   "timezone": "Asia/Tokyo",

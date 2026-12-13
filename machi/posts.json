@@ -11,6 +11,7 @@
       "KCZ",
       "高知"
     ],
+    "en": "Kochi",
     "date": "12–13 DEC 2026"
   },
   "timezone": "Asia/Tokyo",
@@ -298,5 +299,5 @@
     "text": "着いたら決める",
     "textEn": "Will decide when I get there"
   },
-  "v": 9
+  "v": 10
 }

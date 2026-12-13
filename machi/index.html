@@ -39,15 +39,22 @@
   .bar.compact{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
   .bar.compact .bar-en{font-size:9px;line-height:1.25}
   .bar.compact #now{font-size:11px;line-height:1.25}
+  /* 英文と旅の情報を同じ場所に重ね、スクロールしたら旅の情報へふわっと入れ替える */
+  .bar-txt{display:grid;min-width:0}
+  .bar-txt > span{grid-area:1/1;transition:opacity .6s ease}
+  .bar-trip{opacity:0}
+  .bar.trip-on .bar-trip{opacity:1}
+  .bar.trip-on #barEn{opacity:0}
+  @media (prefers-reduced-motion: reduce){.bar-txt > span{transition:none}}
   .bar-en{font-size:10px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;min-width:0}
   #now{font-variant-numeric:tabular-nums;letter-spacing:.12em}
 
   /* ── どの旅のページか（文字だけ。右の「← TICKETS」で一覧へ） ── */
   .trip{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+  .back{color:var(--mute);text-decoration:none;white-space:nowrap;padding:12px 0 12px 12px;margin:-12px 0}   /* 押せる範囲を広めに */
   .trip[hidden]{display:none}
   .trip-place{font-size:18px;letter-spacing:.1em;-webkit-text-stroke:.6px currentColor}
   .trip-meta{margin-left:8px}
-  .trip a{color:var(--mute);text-decoration:none;white-space:nowrap;padding:4px 0}
 
   /* ── タイトル ── */
   header{padding:26px 0 14px;border-bottom:1px solid var(--ink)}
@@ -57,7 +64,7 @@
 
   .sub{display:block;margin-top:10px;font-size:11px}
   .tools{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
-  .sort{background:none;border:0;font-family:inherit;font-size:10px;color:var(--mute);letter-spacing:.14em;cursor:pointer;padding:4px 0;-webkit-text-stroke:inherit}
+  .sort{background:none;border:0;font-family:inherit;font-size:10px;color:var(--mute);letter-spacing:.14em;cursor:pointer;padding:12px 0 12px 16px;margin:-8px 0;-webkit-text-stroke:inherit}   /* 見た目はそのまま、押せる範囲を広げる */
 
   /* ── 投稿 ── */
   .post{margin-top:22px;animation:in .5s steps(5) both}
@@ -126,7 +133,8 @@
 </head>
 <body>
 <div class="bar" id="bar"><div class="bar-in">
-    <span class="bar-en" id="barEn">Less Artificial Intelligence.<br>More Human Experience.</span>
+    <span class="bar-txt"><span class="bar-en" id="barEn">Less Artificial Intelligence.<br>More Human Experience.</span>
+    <span class="bar-en bar-trip" id="barTrip" aria-hidden="true"></span></span>
     <span id="now">--:--:--</span>
 </div></div>
 <div class="wrap" id="root">
@@ -144,7 +152,7 @@
   <main id="tl"></main>
   <div id="endMark"></div>
 
-  <footer><span class="en" id="footL">To be continued</span><span class="en">Auto refresh 60s</span></footer>
+  <footer><span class="en" id="footL">To be continued</span><a class="en back" href="../">← All tickets</a></footer>
 </div>
 <button class="toast" id="toast"></button>
 <div class="lb" id="lb"><img alt=""><p class="en">Tap to close / とじる</p></div>
@@ -156,7 +164,7 @@
 (() => {
   const REFRESH_MS = 60 * 1000;   // 60秒ごとに新しい投稿を確認
   const LIVE_HOURS = 3;           // 最後の投稿から3時間以内なら「REC」点滅
-  const PAGE_V = 9;
+  const PAGE_V = 10;
   let data = null, newestFirst = false, knownCount = null, lastSig = '';
   const $ = id => document.getElementById(id);
   const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -221,7 +229,8 @@
     const tr = data.trip;                       // 旅の情報（posts.json の trip）。無ければ帯は出さない
     document.title = tr ? `${tr.to[1]} — ${title}` : title;
     $('trip').hidden = !tr;
-    if (tr) $('trip').innerHTML = `<span><span class="trip-place">${esc(tr.to[1])}</span><span class="en trip-meta">${esc(tr.date)} · TICKET ${esc(tr.no)}</span></span><a class="en" href="../">← TICKETS</a>`;
+    if (tr) $('barTrip').innerHTML = `${esc(tr.to[1])} ${esc(tr.en || '')}<br>${esc(tr.date)} · Ticket ${esc(tr.no)}`;   // スクロール中のヘッダーに出す
+    if (tr) $('trip').innerHTML = `<span><span class="trip-place">${esc(tr.to[1])}</span><span class="en trip-meta">${esc(tr.date)} · TICKET ${esc(tr.no)}</span></span><a class="en back" href="../">← Tickets</a>`;
     if (!$('title').querySelector('svg')) $('title').innerHTML = esc(title).split('、').map((x, i, arr) => `<span>${x}${i < arr.length - 1 ? '、' : ''}</span>`).join('');
     $('barEn').innerHTML = esc(data.titleEn || '').split(/(?<=\.)\s+/).join('<br>');
 
@@ -324,6 +333,7 @@
     const c = bar.classList.contains('compact');
     if (!c && scrollY > 60) bar.classList.add('compact');
     else if (c && scrollY < 20) bar.classList.remove('compact');
+    bar.classList.toggle('trip-on', !!(data && data.trip) && bar.classList.contains('compact'));
   }, { passive: true });
   addEventListener('resize', fit); fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);

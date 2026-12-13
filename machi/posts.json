@@ -226,6 +226,13 @@
       "pos": "50% 40%",
       "text": "最終目的地はこちら。",
       "textEn": "And here's the final destination."
+    },
+    {
+      "time": "2026-12-13T09:15:00+09:00",
+      "photo": "photos/20261213-0915.webp",
+      "pos": "45% 50%",
+      "text": "貸し切りで快適、ゆっくり観れます",
+      "textEn": "Had the place all to myself. Comfortable, and I could take my time."
     }
   ],
   "next": {

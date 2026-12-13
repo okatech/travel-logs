@@ -7,7 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
 <title>AIを捨てよ、町へ出よう。 — TRAVEL LOG</title>
+<link rel="preload" as="image" href="qr/ishigaki.svg"><!-- 一番上のチケットのQR。早く読み始めるため（旅を足したら差し替える） -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5.3.2/index.css">
 <style>
   :root{--bg:#F3F1EB;--ink:#1F1E1B;--mute:#8E8A81;--rule:#D6D2C7;--pad:16px}
@@ -30,18 +32,18 @@
   h1 span{display:block}
   .tools{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
 
-  /* 旅のチケット（ロール） */
+  /* 旅のチケット */
   .label{display:flex;align-items:center;gap:12px;margin:30px 0 16px;color:var(--mute);font-size:11px;letter-spacing:.18em}
   .label::after{content:"";flex:1;border-top:1px solid var(--rule)}
-  .tk{display:block;color:inherit;text-decoration:none;margin-bottom:20px;--cut:71%;
+  .tk{display:block;color:inherit;text-decoration:none;margin-bottom:20px;--cut:70%;
       filter:drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line)) drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line));--line:var(--mute)}
-  .tk.now{--line:var(--ink);filter:drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink)) drop-shadow(4px 4px 0 var(--ink))}
+  .tk.now{filter:drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink)) drop-shadow(4px 4px 0 var(--ink))}
   .tk:active{transform:translate(2px,2px)}
   .pass{display:flex;background:#FBFAF6;
         -webkit-mask:radial-gradient(circle 9px at var(--cut) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at var(--cut) 100%,transparent 97%,#000) bottom/100% 51% no-repeat;
                 mask:radial-gradient(circle 9px at var(--cut) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at var(--cut) 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
-  .main{width:var(--cut);flex:none;padding:12px 12px 12px 14px;min-width:0}
-  .stub{flex:1;padding:12px 10px;border-left:2px dashed var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:6px}
+  .main{width:var(--cut);flex:none;padding:12px 12px 12px 14px;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+  .stub{flex:1;padding:12px 6px;border-left:2px dashed var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:6px}
   .k{font-size:9px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;line-height:1.4}
   .v{font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;line-height:1.5;white-space:nowrap}
   .route{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:6px 0 10px}
@@ -51,14 +53,14 @@
   .arrow{flex:1;align-self:center;border-top:2px dotted var(--mute);position:relative;margin:0 2px 14px}
   .arrow::after{content:"";position:absolute;right:-2px;top:-6px;border:5px solid transparent;border-left:7px solid var(--mute);border-right:0}
   .fields{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--rule);padding-top:8px}
-  .roll-no{font-size:30px;line-height:1;letter-spacing:.04em;-webkit-text-stroke:.9px currentColor;margin-top:2px}
-  .st{font-size:10px;letter-spacing:.1em;border:1px solid currentColor;padding:0 5px;line-height:1.7;white-space:nowrap}
+  .no{font-size:30px;line-height:1;letter-spacing:.04em;-webkit-text-stroke:.9px currentColor;margin-top:2px}
+  .st{font-size:10px;letter-spacing:.1em;border:1px solid currentColor;padding:0 5px;height:19px;display:inline-flex;align-items:center;white-space:nowrap}
   .tk.now .st{background:var(--ink);color:#FBFAF6;border-color:var(--ink);-webkit-text-stroke:0}
-  .bars{width:100%;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
-  .tk.end{color:var(--mute)}
-  .tk.end .bars{opacity:.45}
+  .qr{width:87px;height:87px;display:block;margin:4px auto 6px}
+  .scan{font-size:8px;letter-spacing:.12em;color:var(--mute);line-height:1.3;white-space:nowrap}
+  .tk.end,.tk.wait{color:var(--mute)}
+  .tk.end .qr{opacity:.5}
   .tk.end .st{font-size:9px;letter-spacing:.2em;padding:0 6px}
-  .open{font-size:9px;letter-spacing:.16em;color:var(--mute)}
 
   /* それ以前 */
   .old{list-style:none;border-top:1px dashed var(--rule)}
@@ -78,12 +80,12 @@
     <h1 id="title"><span>AIを捨てよ、</span><span>町へ出よう。</span></h1>
     <div class="tools">
       <span class="en">Travel log / Yoshi</span>
-      <span class="en" id="rollCount"></span>
+      <span class="en" id="ticketCount"></span>
     </div>
   </header>
 
   <p class="label">TICKETS / トラベルログ</p>
-  <main id="rolls"></main>
+  <main id="tickets"></main>
 
   <p class="label">BEFORE / それ以前</p>
   <ul class="old">
@@ -95,30 +97,41 @@
 
 <script>
 (() => {
-  // 旅の一覧（新しい旅を上に足す。roll はチケット番号）。from/to は空港の3文字コードと地名。
+  // 旅の一覧（新しい旅を上に足す）。no はチケット番号、from/to は空港の3文字コードと地名。
+  // QR は python3 qr/make_qr.py <dir> で作り、<head> の preload も一番上の旅に差し替える。
   const TRIPS = [
-    { dir: 'ishigaki', roll: '02', from: ['TYO', '東京'], to: ['ISG', '石垣島'], date: '14 DEC 2026' },
-    { dir: 'machi',    roll: '01', from: ['TYO', '東京'], to: ['KCZ', '高知'],   date: '12–13 DEC 2026' },
+    { dir: 'ishigaki', no: '02', from: ['TYO', '東京'], to: ['ISG', '石垣島'], date: '14 DEC 2026' },
+    { dir: 'machi',    no: '01', from: ['TYO', '東京'], to: ['KCZ', '高知'],   date: '12–13 DEC 2026' },
   ];
+  const REFRESH_MS = 60 * 1000;
+  const TZ = 'Asia/Tokyo';
+  const STATES = {            // 状態ごとの表示
+    wait: { label: '···',      last: () => '--:--' },   // 読み込み中・読めなかったとき
+    soon: { label: '予定 SOON', last: () => '--:--' },
+    now:  { label: '旅中 NOW',  last: p => p ? hm.format(p) : '--:--' },
+    end:  { label: 'DONE',     last: () => 'END' },
+  };
+  const hm  = new Intl.DateTimeFormat('ja-JP', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
+  const hms = new Intl.DateTimeFormat('ja-JP', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const hm = iso => { const d = new Date(iso); return isNaN(d) ? '' :
-    new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', hour:'2-digit', minute:'2-digit', hour12:false}).format(d); };
+  const cache = new Map();    // dir → 最後に読めた posts.json
 
   async function load(t) {
+    const known = cache.get(t.dir);
+    if (known?.status === 'ended') return known;   // おわった旅はもう変わらないので読み直さない
     try {
-      const r = await fetch(`${t.dir}/posts.json?t=${Date.now()}`, {cache:'no-store'});
-      return r.ok ? await r.json() : null;
-    } catch { return null; }
+      const r = await fetch(`${t.dir}/posts.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (r.ok) { const d = await r.json(); cache.set(t.dir, d); return d; }
+    } catch { /* 通信の失敗は前回の内容で表示を続ける */ }
+    return known ?? null;
   }
 
   function card(t, data) {
-    const posts = (data?.posts || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
-    const ended = data?.status === 'ended';
-    const kind = ended ? 'end' : posts.length ? 'now' : 'soon';
-    const st = {end:'DONE', now:'旅中 NOW', soon:'予定 SOON'}[kind];
-    const last = posts[posts.length - 1];
-    const lastT = kind === 'now' && last ? hm(last.time) : kind === 'end' ? 'END' : '--:--';
+    const posts = Array.isArray(data?.posts) ? data.posts : [];
+    const kind = !data ? 'wait' : data.status === 'ended' ? 'end' : posts.length ? 'now' : 'soon';
+    const latest = posts.reduce((m, p) => { const d = new Date(p.time); return d > m ? d : m; }, null);
+    const st = STATES[kind];
     return `<a class="tk ${kind}" href="${t.dir}/"><div class="pass">
       <div class="main">
         <div class="k">Boarding pass · トラベルログ</div>
@@ -129,30 +142,33 @@
         </div>
         <div class="fields">
           <div><div class="k">Date</div><div class="v">${esc(t.date)}</div></div>
-          <div><div class="k">Posts</div><div class="v">${posts.length}</div></div>
-          <div><div class="k">Last</div><div class="v">${lastT}</div></div>
+          <div><div class="k">Posts</div><div class="v">${data ? posts.length : '—'}</div></div>
+          <div><div class="k">Last</div><div class="v">${st.last(latest)}</div></div>
         </div>
       </div>
       <div class="stub">
-        <div><div class="k">Ticket</div><div class="roll-no">${esc(t.roll)}</div></div>
-        <span class="st">${st}</span>
-        <div class="bars"></div>
-        <div class="open">OPEN →</div>
+        <div><div class="k">Ticket</div><div class="no">${esc(t.no)}</div></div>
+        <span class="st">${st.label}</span>
+        <div><img class="qr" src="qr/${esc(t.dir)}.svg" width="87" height="87" alt=""><div class="scan">SCAN TO OPEN</div></div>
       </div>
     </div></a>`;
   }
 
-  async function render() {
-    const datas = await Promise.all(TRIPS.map(load));
-    $('rolls').innerHTML = TRIPS.map((t, i) => card(t, datas[i])).join('');
-    $('rollCount').textContent = `${TRIPS.length} TICKETS`;
+  let shown = '';
+  function show(datas) {
+    const html = TRIPS.map((t, i) => card(t, datas[i])).join('');
+    if (html !== shown) $('tickets').innerHTML = shown = html;   // 変わったときだけ描き直す
   }
+  const refresh = async () => { if (!document.hidden) show(await Promise.all(TRIPS.map(load))); };
 
-  function tick() {
-    $('now').textContent = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).format(new Date());
-  }
+  $('ticketCount').textContent = `${TRIPS.length} TICKETS`;
+  show(TRIPS.map(() => null));        // 先に枠だけ出して、読み込み後に高さが動かないようにする
+  refresh();
+  setInterval(refresh, REFRESH_MS);
+  document.addEventListener('visibilitychange', refresh);   // 画面に戻ったらすぐ最新に
+
+  const tick = () => { $('now').textContent = hms.format(new Date()); };
   tick(); setInterval(tick, 1000);
-  render(); setInterval(render, 60 * 1000);
 })();
 </script>
 </body>

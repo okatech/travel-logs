@@ -1,118 +1,125 @@
 {
-  "v": 10,
-  "title": "AIを捨てよ、町へ出よう。",
-  "titleEn": "Less Artificial Intelligence. More Human Experience.",
-  "trip": {
-    "no": "02",
-    "from": [
-      "TYO",
-      "東京"
-    ],
-    "to": [
-      "ISG",
-      "石垣島"
-    ],
-    "en": "Ishigaki",
-    "date": "14 DEC 2026"
+ "v": 10,
+ "title": "AIを捨てよ、町へ出よう。",
+ "titleEn": "Less Artificial Intelligence. More Human Experience.",
+ "trip": {
+  "no": "02",
+  "from": [
+   "TYO",
+   "東京"
+  ],
+  "to": [
+   "ISG",
+   "石垣島"
+  ],
+  "en": "Ishigaki",
+  "date": "14 DEC 2026"
+ },
+ "timezone": "Asia/Tokyo",
+ "status": "live",
+ "author": {
+  "name": "Yoshi",
+  "avatar": "../kochi/avatar.png"
+ },
+ "next": {
+  "text": "",
+  "textEn": ""
+ },
+ "posts": [
+  {
+   "time": "2026-12-14T06:30:00+09:00",
+   "photo": "photos/20261214-0630.webp",
+   "text": "今回は計画済み。石垣島の日帰りの旅。",
+   "textEn": "This time, it's all planned. A day trip to Ishigaki."
   },
-  "timezone": "Asia/Tokyo",
-  "status": "live",
-  "author": {
-    "name": "Yoshi",
-    "avatar": "../kochi/avatar.png"
+  {
+   "time": "2026-12-14T07:20:00+09:00",
+   "photo": "photos/20261214-0720.webp",
+   "text": "朝ごはん、にぎりめしと味噌汁。",
+   "textEn": "Breakfast: rice balls and miso soup."
   },
-  "next": {
-    "text": "",
-    "textEn": ""
+  {
+   "time": "2026-12-14T07:50:00+09:00",
+   "photo": "photos/20261214-0750.webp",
+   "text": "今回の旅路の途中では、これを読もう。",
+   "textEn": "I'll read this along the way on this trip."
   },
-  "posts": [
-    {
-      "time": "2026-12-14T06:30:00+09:00",
-      "photo": "photos/20261214-0630.webp",
-      "text": "今回は計画済み。石垣島の日帰りの旅。",
-      "textEn": "This time, it's all planned. A day trip to Ishigaki."
-    },
-    {
-      "time": "2026-12-14T07:20:00+09:00",
-      "photo": "photos/20261214-0720.webp",
-      "text": "朝ごはん、にぎりめしと味噌汁。",
-      "textEn": "Breakfast: rice balls and miso soup."
-    },
-    {
-      "time": "2026-12-14T07:50:00+09:00",
-      "photo": "photos/20261214-0750.webp",
-      "text": "今回の旅路の途中では、これを読もう。",
-      "textEn": "I'll read this along the way on this trip."
-    },
-    {
-      "time": "2026-12-14T07:55:00+09:00",
-      "photo": "photos/20261214-0755.webp",
-      "text": "優先搭乗という体験の差は大きい。",
-      "textEn": "Priority boarding makes a huge difference in the experience."
-    },
-    {
-      "time": "2026-12-14T11:15:00+09:00",
-      "photo": "photos/20261214-1115.webp",
-      "pos": "55% 50%",
-      "text": "空の上でしか、味わえないオリジナルコンテンツは貴重。",
-      "textEn": "Original content you can only enjoy up in the sky is a rare treat."
-    },
-    {
-      "time": "2026-12-14T11:30:00+09:00",
-      "photo": "photos/20261214-1130.webp",
-      "pos": "52% 50%",
-      "text": "乗り換えまで、ラウンジで仕事。",
-      "textEn": "Working in the lounge until my connecting flight."
-    },
-    {
-      "time": "2026-12-14T12:10:00+09:00",
-      "photo": "photos/20261214-1210.webp",
-      "text": "石垣島へ乗り継ぎです。沖縄なのに外は大雨☔️",
-      "textEn": "Heading on to Ishigaki. It's Okinawa, but it's pouring outside. ☔️"
-    },
-    {
-      "time": "2026-12-14T12:30:00+09:00",
-      "photo": "photos/20261214-1230.webp",
-      "text": "でも、空に上がれば、この沖縄上空はこの景色。見る視点で、この世は、晴れにも雨にもなる。",
-      "textEn": "But once you're up in the sky, this is the view above Okinawa. Depending on where you look from, the world can be sunny or rainy."
-    },
-    {
-      "time": "2026-12-14T14:00:00+09:00",
-      "photo": "photos/20261214-1400.webp",
-      "pos": "46% 50%",
-      "text": "到着しました！石垣島！",
-      "textEn": "Arrived! Ishigaki!"
-    },
-    {
-      "time": "2026-12-14T14:30:00+09:00",
-      "photo": "photos/20261214-1430.webp",
-      "text": "きょうのらんちはここ！",
-      "textEn": "Today's lunch is right here!"
-    },
-    {
-      "time": "2026-12-14T16:00:00+09:00",
-      "photo": "photos/20261214-1600.webp",
-      "pos": "50% 100%",
-      "text": "地図で言うとこのあたりにいる",
-      "textEn": "On the map, this is about where I am."
-    },
-    {
-      "time": "2026-12-14T16:30:00+09:00",
-      "photo": "photos/20261214-1630.webp",
-      "text": "ヤエヤマヤシ🌴という台風に強いヤシ",
-      "textEn": "Yaeyama palms 🌴 — a palm that stands up to typhoons."
-    },
-    {
-      "time": "2026-12-14T16:53:00+09:00",
-      "photo": "photos/20261214-1653.webp",
-      "text": "うますぎる！",
-      "textEn": "So good!"
-    },
-    {
-      "time": "2026-12-14T16:58:00+09:00",
-      "photo": "photos/20261214-1658.webp",
-      "text": "これが本物のハブ酒",
-      "textEn": "This is the real habu sake."
-    }
-  ]
+  {
+   "time": "2026-12-14T07:55:00+09:00",
+   "photo": "photos/20261214-0755.webp",
+   "text": "優先搭乗という体験の差は大きい。",
+   "textEn": "Priority boarding makes a huge difference in the experience."
+  },
+  {
+   "time": "2026-12-14T11:15:00+09:00",
+   "photo": "photos/20261214-1115.webp",
+   "pos": "55% 50%",
+   "text": "空の上でしか、味わえないオリジナルコンテンツは貴重。",
+   "textEn": "Original content you can only enjoy up in the sky is a rare treat."
+  },
+  {
+   "time": "2026-12-14T11:30:00+09:00",
+   "photo": "photos/20261214-1130.webp",
+   "pos": "52% 50%",
+   "text": "乗り換えまで、ラウンジで仕事。",
+   "textEn": "Working in the lounge until my connecting flight."
+  },
+  {
+   "time": "2026-12-14T12:10:00+09:00",
+   "photo": "photos/20261214-1210.webp",
+   "text": "石垣島へ乗り継ぎです。沖縄なのに外は大雨☔️",
+   "textEn": "Heading on to Ishigaki. It's Okinawa, but it's pouring outside. ☔️"
+  },
+  {
+   "time": "2026-12-14T12:30:00+09:00",
+   "photo": "photos/20261214-1230.webp",
+   "text": "でも、空に上がれば、この沖縄上空はこの景色。見る視点で、この世は、晴れにも雨にもなる。",
+   "textEn": "But once you're up in the sky, this is the view above Okinawa. Depending on where you look from, the world can be sunny or rainy."
+  },
+  {
+   "time": "2026-12-14T14:00:00+09:00",
+   "photo": "photos/20261214-1400.webp",
+   "pos": "46% 50%",
+   "text": "到着しました！石垣島！",
+   "textEn": "Arrived! Ishigaki!"
+  },
+  {
+   "time": "2026-12-14T14:30:00+09:00",
+   "photo": "photos/20261214-1430.webp",
+   "text": "きょうのらんちはここ！",
+   "textEn": "Today's lunch is right here!"
+  },
+  {
+   "time": "2026-12-14T16:00:00+09:00",
+   "photo": "photos/20261214-1600.webp",
+   "pos": "50% 100%",
+   "text": "地図で言うとこのあたりにいる",
+   "textEn": "On the map, this is about where I am."
+  },
+  {
+   "time": "2026-12-14T16:30:00+09:00",
+   "photo": "photos/20261214-1630.webp",
+   "text": "ヤエヤマヤシ🌴という台風に強いヤシ",
+   "textEn": "Yaeyama palms 🌴 — a palm that stands up to typhoons."
+  },
+  {
+   "time": "2026-12-14T16:53:00+09:00",
+   "photo": "photos/20261214-1653.webp",
+   "text": "うますぎる！",
+   "textEn": "So good!"
+  },
+  {
+   "time": "2026-12-14T16:58:00+09:00",
+   "photo": "photos/20261214-1658.webp",
+   "text": "これが本物のハブ酒",
+   "textEn": "This is the real habu sake."
+  },
+  {
+   "time": "2026-12-14T17:00:00+09:00",
+   "photo": "photos/20261214-1700.webp",
+   "pos": "30% 50%",
+   "text": "地元に愛される珈琲屋で、クラフトコーラの原液を買う。",
+   "textEn": "Picking up a bottle of craft cola syrup at a coffee shop the locals love."
+  }
+ ]
 }

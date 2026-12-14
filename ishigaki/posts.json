@@ -148,6 +148,13 @@
    "pos": "35% 50%",
    "text": "これが空港2階からの景色。小さいけど混んでないので居心地良いです。",
    "textEn": "This is the view from the airport's second floor. It's small, but not crowded, so it's really comfortable."
+  },
+  {
+   "time": "2026-12-14T19:00:00+09:00",
+   "photo": "photos/20261214-1900.webp",
+   "pos": "40% 50%",
+   "text": "さあ、お土産買って東京に帰ろう。海ぶどう。",
+   "textEn": "Alright, time to buy some souvenirs and head back to Tokyo. Sea grapes."
   }
  ]
 }

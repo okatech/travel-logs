@@ -90,6 +90,13 @@
       "textEn": "Today's lunch is right here!"
     },
     {
+      "time": "2026-12-14T16:00:00+09:00",
+      "photo": "photos/20261214-1600.webp",
+      "pos": "50% 100%",
+      "text": "地図で言うとこのあたりにいる",
+      "textEn": "On the map, this is about where I am."
+    },
+    {
       "time": "2026-12-14T16:53:00+09:00",
       "photo": "photos/20261214-1653.webp",
       "text": "うますぎる！",

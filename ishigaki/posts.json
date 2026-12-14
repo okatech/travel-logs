@@ -97,10 +97,22 @@
       "textEn": "On the map, this is about where I am."
     },
     {
+      "time": "2026-12-14T16:30:00+09:00",
+      "photo": "photos/20261214-1630.webp",
+      "text": "ヤエヤマヤシ🌴という台風に強いヤシ",
+      "textEn": "Yaeyama palms 🌴 — a palm that stands up to typhoons."
+    },
+    {
       "time": "2026-12-14T16:53:00+09:00",
       "photo": "photos/20261214-1653.webp",
       "text": "うますぎる！",
       "textEn": "So good!"
+    },
+    {
+      "time": "2026-12-14T16:58:00+09:00",
+      "photo": "photos/20261214-1658.webp",
+      "text": "これが本物のハブ酒",
+      "textEn": "This is the real habu sake."
     }
   ]
 }

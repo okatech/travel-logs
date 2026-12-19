@@ -39,10 +39,15 @@
    "textEn": "The aircraft is a 767-300. Fair number of empty seats at this hour."
   },
   {
-   "time": "2026-12-19T16:34:00+09:00",
+   "time": "2026-12-19T16:00:00+09:00",
    "photo": "photos/20261219-1634.webp",
    "text": "間も無く着陸、長崎空港。",
    "textEn": "Landing soon at Nagasaki Airport."
+  },
+  {
+   "time": "2026-12-19T16:20:00+09:00",
+   "text": "さて、私は何をしに来たでしょうか？",
+   "textEn": "So, what do you think I came here to do?"
   }
  ]
 }

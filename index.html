@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <title>AIを捨てよ、町へ出よう。 — TRAVEL LOG</title>
-<link rel="preload" as="image" href="qr/ishigaki.svg"><!-- 一番上のチケットのQR。早く読み始めるため（旅を足したら差し替える） -->
+<link rel="preload" as="image" href="qr/nagasaki.svg"><!-- 一番上のチケットのQR。早く読み始めるため（旅を足したら差し替える） -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5.3.2/index.css">
 <style>
   :root{--bg:#F3F1EB;--ink:#1F1E1B;--mute:#8E8A81;--rule:#D6D2C7;--pad:16px}
@@ -90,6 +90,7 @@
   // 旅の一覧（新しい旅を上に足す）。no はチケット番号、from/to は空港の3文字コードと地名。
   // QR は python3 qr/make_qr.py <dir> で作り、<head> の preload も一番上の旅に差し替える。
   const TRIPS = [
+    { dir: 'nagasaki', no: '03', from: ['TYO', '東京'], to: ['NGS', '長崎'],   date: '19 DEC 2026' },
     { dir: 'ishigaki', no: '02', from: ['TYO', '東京'], to: ['ISG', '石垣島'], date: '14 DEC 2026' },
     { dir: 'kochi',    no: '01', from: ['TYO', '東京'], to: ['KCZ', '高知'],   date: '12–13 DEC 2026' },
   ];

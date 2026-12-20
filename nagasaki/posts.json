@@ -13,10 +13,10 @@
    "長崎"
   ],
   "en": "Nagasaki",
-  "date": "19 DEC 2026"
+  "date": "19–20 DEC 2026"
  },
  "timezone": "Asia/Tokyo",
- "status": "live",
+ "status": "ended",
  "author": {
   "name": "Yoshi",
   "avatar": "../kochi/avatar.png"
@@ -96,6 +96,12 @@
    "photo": "photos/20261220-0930.webp",
    "text": "長崎の大村はもともと海軍の施設によって発展していたらしい。だから競艇が生まれたらしい。",
    "textEn": "Apparently Omura in Nagasaki grew up around naval facilities. And that's supposedly how boat racing came to be born there."
+  },
+  {
+   "time": "2026-12-20T10:00:00+09:00",
+   "photo": "photos/20261220-1000.webp",
+   "text": "さあ、帰ろう。さよなら長崎。",
+   "textEn": "Time to head home. Goodbye, Nagasaki."
   }
  ]
 }
